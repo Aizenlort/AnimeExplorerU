@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -36,6 +38,7 @@ import com.animeExplorer.data.local.AnimeEntity
 import com.animeExplorer.ui.actions.animeList.AnimeListAction
 import com.animeExplorer.ui.actions.animeList.AnimeListEvent
 import com.animeExplorer.ui.actions.animeList.AnimeListUiState
+import com.animeExplorer.ui.actions.animeList.ErrorType
 import com.animeExplorer.ui.animations.BounceAnimation
 import com.animeExplorer.ui.animations.FadeInAnimation
 import com.animeExplorer.ui.components.ErrorContent
@@ -48,6 +51,7 @@ import com.animeExplorer.util.AppConstants
  * @param uiState Current UI state of the screen (LOADING, SUCCESS, ERROR)
  * @param animeList List of anime entities to display when in SUCCESS state
  * @param error Error message to display when in ERROR state
+ * @param errorType Type of error (NO_NETWORK or GENERIC)
  * @param onAction Callback function for handling screen actions like loading and retry
  * @param onEvent Callback function for handling navigation events
  * @author udit
@@ -58,6 +62,7 @@ fun AnimeListScreen(
     uiState: AnimeListUiState,
     animeList: List<AnimeEntity>,
     error: String?,
+    errorType: ErrorType? = null,
     onAction: (AnimeListAction) -> Unit,
     onEvent: (AnimeListEvent) -> Unit
 ) {
@@ -128,6 +133,23 @@ fun AnimeListScreen(
                 }
 
                 AnimeListUiState.ERROR -> {
+                    val type = errorType ?: ErrorType.GENERIC
+
+                    val icon = when (type) {
+                        ErrorType.NO_NETWORK -> Icons.Default.Info
+                        ErrorType.GENERIC -> Icons.Default.Warning
+                    }
+
+                    val title = when (type) {
+                        ErrorType.NO_NETWORK -> AppConstants.NO_NETWORK_ERROR_TITLE
+                        ErrorType.GENERIC -> AppConstants.GENERIC_ERROR_TITLE
+                    }
+
+                    val subtitle = when (type) {
+                        ErrorType.NO_NETWORK -> AppConstants.NO_NETWORK_ERROR_SUBTITLE
+                        ErrorType.GENERIC -> AppConstants.GENERIC_ERROR_SUBTITLE
+                    }
+
                     Box(
                         modifier = Modifier.fillMaxSize(),
                         contentAlignment = Alignment.Center
@@ -141,7 +163,10 @@ fun AnimeListScreen(
                                 ErrorContent(
                                     error = error ?: AppConstants.ERROR_TEXT,
                                     onRetry = { onAction(AnimeListAction.RetryLoadAnimeList) },
-                                    modifier = Modifier.padding(24.dp)
+                                    modifier = Modifier.padding(24.dp),
+                                    icon = icon,
+                                    title = title,
+                                    subtitle = subtitle
                                 )
                             }
                         }
@@ -235,6 +260,26 @@ fun AnimeListScreenErrorPreview() {
             uiState = AnimeListUiState.ERROR,
             animeList = emptyList(),
             error = AppConstants.ANIME_LIST_ERROR_MESSAGE,
+            errorType = ErrorType.GENERIC,
+            onAction = {},
+            onEvent = {}
+        )
+    }
+}
+
+/**
+ * Preview for AnimeListScreen in no-network error state.
+ * @author udit
+ */
+@Preview(showBackground = true)
+@Composable
+fun AnimeListScreenNoNetworkPreview() {
+    MaterialTheme {
+        AnimeListScreen(
+            uiState = AnimeListUiState.ERROR,
+            animeList = emptyList(),
+            error = AppConstants.NETWORK_ERROR_MESSAGE,
+            errorType = ErrorType.NO_NETWORK,
             onAction = {},
             onEvent = {}
         )

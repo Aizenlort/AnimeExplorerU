@@ -309,3 +309,12 @@ The app provides full offline functionality:
 - **Error Handling**: Comprehensive error handling at all layers
 - **Code Organization**: Well-structured with clear separation of concerns
 - **Documentation**: Extensive code documentation with author attribution
+
+## Демонстрация обработки ошибок
+
+В приложении реализованы два варианта заглушек экрана ошибки:
+
+1. **Отсутствие сети** (при пустом кэше) - иконка информации, заголовок "No Internet Connection".
+2. **Любая другая ошибка загрузки** - иконка предупреждения, заголовок "Oops!".
+
+Видео с демонстрацией обоих вариантов: [ссылка на видео](https://disk.360.yandex.ru/i/FCLDp5VuxSCOBQ)
