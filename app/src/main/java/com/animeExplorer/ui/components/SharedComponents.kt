@@ -9,6 +9,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -20,17 +21,23 @@ import com.animeExplorer.util.AppConstants
 
 /**
  * Reusable error content component with modern design and animations.
- * 
- * @param error Error message to display
+ *
+ * @param error Error message to display (used as subtitle by default)
  * @param onRetry Callback function triggered when retry button is clicked
  * @param modifier Optional modifier to apply to the component
+ * @param icon Icon to display at the top
+ * @param title Title text
+ * @param subtitle Subtitle text
  * @author udit
  */
 @Composable
 fun ErrorContent(
     error: String,
     onRetry: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    icon: ImageVector = Icons.Default.Warning,
+    title: String = AppConstants.OOPS_MESSAGE,
+    subtitle: String = error
 ) {
     BounceAnimation(visible = true) {
         Column(
@@ -39,38 +46,38 @@ fun ErrorContent(
         ) {
             FadeInAnimation(visible = true) {
                 Icon(
-                    imageVector = Icons.Default.Warning,
+                    imageVector = icon,
                     contentDescription = null,
                     modifier = Modifier.size(64.dp),
                     tint = MaterialTheme.colorScheme.error
                 )
             }
-            
+
             Spacer(modifier = Modifier.height(16.dp))
-            
+
             FadeInAnimation(visible = true) {
                 Text(
-                    text = AppConstants.OOPS_MESSAGE,
+                    text = title,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.error
                 )
             }
-            
+
             Spacer(modifier = Modifier.height(8.dp))
-            
+
             FadeInAnimation(visible = true) {
                 Text(
-                    text = error,
+                    text = subtitle,
                     fontSize = 16.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                     lineHeight = 24.sp
                 )
             }
-            
+
             Spacer(modifier = Modifier.height(24.dp))
-            
+
             FadeInAnimation(visible = true) {
                 Button(
                     onClick = onRetry,
@@ -100,7 +107,7 @@ fun ErrorContent(
 
 /**
  * Preview for ErrorContent component.
- * 
+ *
  * @author udit
  */
 @Preview(showBackground = true)
@@ -116,7 +123,7 @@ fun ErrorContentPreview() {
 
 /**
  * Preview for ErrorContent with short error message.
- * 
+ *
  * @author udit
  */
 @Preview(showBackground = true)

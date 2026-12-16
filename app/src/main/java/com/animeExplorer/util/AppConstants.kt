@@ -80,6 +80,12 @@ object AppConstants {
     
     // Oops Messages
     const val OOPS_MESSAGE = "Oops!"
+
+    // Error Titles and Subtitles for Anime List
+    const val NO_NETWORK_ERROR_TITLE = "No Internet Connection"
+    const val NO_NETWORK_ERROR_SUBTITLE = "Please check your internet connection and try again."
+    const val GENERIC_ERROR_TITLE = "Oops!"
+    const val GENERIC_ERROR_SUBTITLE = "Failed to load anime list. Please try again later."
     
     // Legal Constraint Handling
     const val SHOW_ANIME_IMAGES = true // Toggle this for legal compliance

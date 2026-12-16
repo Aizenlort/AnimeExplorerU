@@ -95,17 +95,18 @@ private fun AnimeNavigation(navController: NavHostController) {
 private fun AnimeListRoute(navController: NavHostController) {
     val viewModel: AnimeListViewModel = koinViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
-    
+
     val uiState = when {
         state.isLoading || state.isRefreshing -> AnimeListUiState.LOADING
         state.error != null -> AnimeListUiState.ERROR
         else -> AnimeListUiState.SUCCESS
     }
-    
+
     AnimeListScreen(
         uiState = uiState,
         animeList = state.animeList,
         error = state.error,
+        errorType = state.errorType,
         onAction = { action ->
             when (action) {
                 is AnimeListAction.LoadAnimeList -> viewModel.loadAnimeList(action.forceRefresh)
